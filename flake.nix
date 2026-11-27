@@ -14,40 +14,11 @@
     outputs = { nixpkgs, nixpkgs-unstable, home-manager, ... }:
     let
         system = "x86_64-linux";
-        lib = nixpkgs.lib;
         pkgs = nixpkgs.legacyPackages.${system};
         unstablePkgs = import nixpkgs-unstable {
             inherit system;
             config.allowUnfree = true;
         };
-
-        # Enumerate every regular file of the flake source. When the flake
-        # lives in a Git checkout or worktree, Nix copies only the
-        # Git-tracked files into the store, so walking the flake source
-        # yields exactly the tracked files (dotfiles/hidden paths included).
-        trackedFiles =
-            let
-                walk = dir:
-                    let
-                        entries = builtins.readDir (if dir == "" then ./. else ./. + "/${dir}");
-                    in
-                    builtins.concatMap
-                        (name:
-                            let
-                                path = if dir == "" then name else "${dir}/${name}";
-                                type = entries.${name};
-                            in
-                            if name == ".git" then [ ]
-                            else if type == "directory" then walk path
-                            else if type == "regular" then [ path ]
-                            else [ ])
-                        (builtins.attrNames entries);
-            in
-            builtins.sort (a: b: a < b) (walk "");
-
-        trackedFilesList = builtins.toFile "tracked-files.txt" (
-            lib.concatStringsSep "\n" trackedFiles + "\n"
-        );
     in
     {
         nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
@@ -70,10 +41,20 @@
         # flake or any imported configuration fails), this checks the Bash
         # syntax of every tracked shell script with `bash -n`:
         #
-        #   - every tracked `*.sh` file,
-        #   - every tracked file under `home/.tool_scripts/` (the executable
-        #     helper scripts, dotfiles/hidden paths included),
-        #   - any other tracked file that declares a Bash shebang.
+        #   - every tracked `*.sh` file, root-level scripts and scripts in
+        #     hidden directories included,
+        #   - any other tracked file that declares a Bash shebang. This
+        #     covers the extensionless Bash helpers in `home/.tool_scripts/`
+        #     (hidden paths included) without treating an extensionless
+        #     non-Bash helper there as Bash.
+        #
+        # The builder discovers the files itself by walking the flake
+        # source: when the flake lives in a Git checkout or worktree, Nix
+        # copies only the Git-tracked files into the store, so `find` over
+        # the source yields exactly the tracked files (dotfiles/hidden
+        # paths included). Filenames are passed NUL-delimited
+        # (`find -print0` / `read -d '''`), so any filename is handled
+        # safely.
         #
         # `bash -n` only parses, it never executes anything, so this check
         # never runs sudo, nixos-rebuild, the symlink installers or the
@@ -87,11 +68,10 @@
                 src=${./.}
                 fail=0
                 checked=0
-                while IFS= read -r rel || [ -n "$rel" ]; do
-                    [ -z "$rel" ] && continue
-                    file="$src/$rel"
+                while IFS= read -r -d ''' file; do
+                    rel=''${file#"$src"/}
                     case "$rel" in
-                        *.sh|home/.tool_scripts/*)
+                        *.sh)
                             ;;
                         *)
                             # Only other files that are Bash scripts by shebang.
@@ -109,7 +89,7 @@
                         echo "bash -n FAILED: $rel" >&2
                         fail=1
                     fi
-                done < ${trackedFilesList}
+                done < <(find "$src" -name .git -prune -o -type f -print0 | sort -z)
                 if [ "$fail" -ne 0 ]; then
                     echo "Bash syntax check failed for the script(s) listed above" >&2
                     exit 1

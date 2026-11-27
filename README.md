@@ -17,12 +17,16 @@ What it covers:
 
 - **Bash syntax check** — the `checks.x86_64-linux.bash-syntax` flake check
   parses every Git-tracked shell script with `bash -n` (parse only, never
-  executed):
-  - every tracked `*.sh` file (e.g. `check_system_update.sh`,
+  executed). The check discovers files by walking the flake source itself,
+  which Nix filters down to the Git-tracked files (hidden paths included),
+  and selects:
+  - every tracked `*.sh` file — root-level scripts and scripts in hidden
+    directories included (e.g. `check_system_update.sh`,
     `system_update.sh`, `home/.tool_scripts/avitomp4.sh`),
-  - every tracked file under `home/.tool_scripts/` — the executable helper
-    scripts — including dotfiles/hidden paths,
-  - any other tracked file that declares a Bash shebang.
+  - any other tracked file that declares a Bash shebang — this covers the
+    extensionless Bash helpers in `home/.tool_scripts/` (hidden paths
+    included), while an extensionless non-Bash (e.g. Python) helper there
+    is not treated as Bash.
 
   A script with invalid Bash syntax makes the command fail.
 - **Nix evaluation** — `nix flake check` also evaluates the flake itself and
