@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+stats_state="${XDG_RUNTIME_DIR:-/tmp}/waybar-stats"
+if [[ -r "$stats_state" ]] && [[ "$(<"$stats_state")" == "off" ]]; then
+    printf '{"text":"","class":"hidden"}\n'
+    exit 0
+fi
+
 interface=""
 while read -r iface destination _ flags _; do
     if [[ "$destination" == "00000000" && $((16#$flags & 2)) -ne 0 ]]; then

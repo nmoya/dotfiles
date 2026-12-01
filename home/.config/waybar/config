@@ -67,6 +67,7 @@
     "custom/display": {
         "exec": "display-status",
         "interval": 1,
+        "return-type": "json",
         "tooltip": true,
         "on-click": "display-menu"
     },

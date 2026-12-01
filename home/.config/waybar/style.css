@@ -78,6 +78,16 @@ window#waybar {
     color: #f87171;
     background: #2f1618;
 }
+#custom-display.hidden,
+#custom-hardware-cpu.hidden,
+#custom-hardware-gpu.hidden,
+#custom-hardware-ram.hidden,
+#custom-hardware-storage.hidden,
+#custom-hardware-network.hidden {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
 #custom-bluetooth {
     color: #60a5fa;
 }

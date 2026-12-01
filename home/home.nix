@@ -21,6 +21,7 @@ let
     vpinballPortraitInputs = [ ];
     vpinballPortraitMenuInputs = with pkgs; [ fuzzel ];
     openInputs = with pkgs; [ nautilus xdg-utils ];
+    waybarStatsToggleInputs = with pkgs; [ procps ];
 in
 {
     home.username = "nmoya";
@@ -90,6 +91,7 @@ in
         (customScript "vpinball-portrait" vpinballPortraitInputs)
         (customScript "vpinball-portrait-menu" vpinballPortraitMenuInputs)
         (customScript "open" openInputs)
+        (customScript "waybar-stats-toggle" waybarStatsToggleInputs)
     ];
 
     xdg.configFile."sway/config".source = ./.config/sway/config;

@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+stats_state="${XDG_RUNTIME_DIR:-/tmp}/waybar-stats"
+if [[ -r "$stats_state" ]] && [[ "$(<"$stats_state")" == "off" ]]; then
+    printf '{"text":"","class":"hidden"}\n'
+    exit 0
+fi
+
 read -r used_bytes available_bytes total_bytes percent mounted_on < <(
     df --output=used,avail,size,pcent,target -B1 / | awk 'NR == 2 { print $1, $2, $3, $4, $5 }'
 )

@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+stats_state="${XDG_RUNTIME_DIR:-/tmp}/waybar-stats"
+if [[ -r "$stats_state" ]] && [[ "$(<"$stats_state")" == "off" ]]; then
+    printf '{"text":"","class":"hidden"}\n'
+    exit 0
+fi
+
 read_cpu() {
     read -r _ user nice system idle iowait irq softirq steal _ < /proc/stat
     idle_total=$((idle + iowait))
