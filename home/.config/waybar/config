@@ -67,30 +67,35 @@
     "custom/display": {
         "exec": "/home/nmoya/.config/waybar/perf-wrap.sh display-status",
         "interval": 1,
+        "signal": 8,
         "tooltip": true,
         "on-click": "display-menu"
     },
     "custom/hardware-cpu": {
         "exec": "/home/nmoya/.config/waybar/perf-wrap.sh --json hardware-cpu",
         "interval": 2,
+        "signal": 8,
         "return-type": "json",
         "tooltip": true
     },
     "custom/hardware-gpu": {
         "exec": "/home/nmoya/.config/waybar/perf-wrap.sh --json hardware-gpu",
         "interval": 2,
+        "signal": 8,
         "return-type": "json",
         "tooltip": true
     },
     "custom/hardware-ram": {
         "exec": "/home/nmoya/.config/waybar/perf-wrap.sh --json hardware-ram",
         "interval": 2,
+        "signal": 8,
         "return-type": "json",
         "tooltip": true
     },
     "custom/hardware-storage": {
         "exec": "/home/nmoya/.config/waybar/perf-wrap.sh --json hardware-storage",
         "interval": 10,
+        "signal": 8,
         "return-type": "json",
         "tooltip": true,
         "on-click": "alacritty -e ncdu -x /",
@@ -99,6 +104,7 @@
     "custom/hardware-network": {
         "exec": "/home/nmoya/.config/waybar/perf-wrap.sh --json hardware-network",
         "interval": 1,
+        "signal": 8,
         "return-type": "json",
         "tooltip": true,
         "on-click": "sh -c 'nmcli device wifi rescan; alacritty -e nmtui'",
