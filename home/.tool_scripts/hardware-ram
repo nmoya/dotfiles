@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-stats_state="${XDG_RUNTIME_DIR:-/tmp}/waybar-stats"
-if [[ -r "$stats_state" ]] && [[ "$(<"$stats_state")" == "off" ]]; then
-    printf '{"text":"","class":"hidden"}\n'
-    exit 0
-fi
-
 mem_total=0
 mem_available=0
 while read -r key value _; do

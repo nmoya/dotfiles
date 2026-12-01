@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-stats_state="${XDG_RUNTIME_DIR:-/tmp}/waybar-stats"
-if [[ -r "$stats_state" ]] && [[ "$(<"$stats_state")" == "off" ]]; then
-    printf '{"text":"","class":"hidden"}\n'
-    exit 0
-fi
-
 state_file="${XDG_RUNTIME_DIR:-/tmp}/display-profile"
 
 if [[ -r "$state_file" ]]; then
@@ -15,4 +9,4 @@ else
     profile="unknown"
 fi
 
-printf '{"text":"󰍹 %s","tooltip":"󰍹 %s"}\n' "$profile" "$profile"
+printf '󰍹 %s\n' "$profile"

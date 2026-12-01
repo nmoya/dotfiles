@@ -43,9 +43,6 @@ bindsym $super+d exec $menu
 bindsym $super+Ctrl+comma exec display-menu
 bindsym $super+Ctrl+period exec power-menu
 
-# Waybar
-bindsym Ctrl+slash exec waybar-stats-toggle
-
 
 # Display profiles
 bindsym $super+Ctrl+1 exec display-4k-240-1.5x
