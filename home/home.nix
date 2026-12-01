@@ -97,6 +97,14 @@ in
     xdg.configFile."fuzzel/fuzzel.ini".source = ./.config/fuzzel/fuzzel.ini;
     xdg.configFile."waybar/config".source = ./.config/waybar/config;
     xdg.configFile."waybar/style.css".source = ./.config/waybar/style.css;
+    xdg.configFile."waybar/toggle-perf.sh" = {
+        source = ./.config/waybar/toggle-perf.sh;
+        executable = true;
+    };
+    xdg.configFile."waybar/perf-wrap.sh" = {
+        source = ./.config/waybar/perf-wrap.sh;
+        executable = true;
+    };
     xdg.configFile."nixpkgs/config.nix".text = ''
         {
             allowUnfree = true;

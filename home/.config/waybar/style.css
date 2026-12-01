@@ -87,3 +87,13 @@ window#waybar {
 #clock {
     color: #facc15;
 }
+#custom-display.empty,
+#custom-hardware-cpu.empty,
+#custom-hardware-gpu.empty,
+#custom-hardware-ram.empty,
+#custom-hardware-storage.empty,
+#custom-hardware-network.empty {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
