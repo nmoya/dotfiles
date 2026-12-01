@@ -20,7 +20,7 @@ used_gb="$((used_tenths / 10)).$((used_tenths % 10))"
 total_gb="$((total_tenths / 10)).$((total_tenths % 10))"
 available_gb="$((available_tenths / 10)).$((available_tenths % 10))"
 
-text=" ${used_gb}GB ${mem_percent}%"
+text=" USED ${used_gb}GB ${mem_percent}%"
 tooltip="RAM used: ${used_gb} GB (${mem_percent}%)\\nAvailable: ${available_gb} GB\\nTotal: ${total_gb} GB"
 
 printf '{"text":"%s","tooltip":"%s"}\n' "$text" "$tooltip"
