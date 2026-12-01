@@ -46,6 +46,7 @@ in
         gh # CLI client for github
 
         unstablePkgs.opencode # TUI client for LLMs
+        nodejs_24 # installs node and npx for firefox mcp, otherwise would have been installed via nix.shell per project
         vesktop # open source client for discord
         vscode # Text editor
         github-desktop # GUI client for github
