@@ -31,7 +31,7 @@ fi
 power_display="$(awk -v watts="$power_w" 'BEGIN { if (watts + 0 > 0) printf "%.0f", watts; else printf "0" }')"
 power_limit_display="$(awk -v watts="$power_limit" 'BEGIN { if (watts + 0 > 0) printf "%.0f", watts; else printf "0" }')"
 
-text="󰢮 LOAD ${gpu_percent}% TEMP ${gpu_temp}°C VRAM ${mem_percent}% PWR ${power_display}W"
+text="󰢮 LOAD ${gpu_percent}% VRAM ${mem_percent}%  ${gpu_temp}°C  ${power_display}W"
 tooltip="GPU: ${gpu_name}\\nUsage: ${gpu_percent}%\\nTemperature: ${gpu_temp}°C\\nVRAM: ${mem_used} / ${mem_total} MiB (${mem_percent}%)\\nPower: ${power_display} / ${power_limit_display} W"
 
 printf '{"text":"%s","tooltip":"%s"}\n' "$text" "$tooltip"
