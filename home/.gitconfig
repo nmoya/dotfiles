@@ -22,6 +22,8 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
+[init]
+  defaultBranch = main
 [core]
 	excludesfile = /home/nmoya/.gitignore_global
 	editor = /run/current-system/sw/bin/vim
