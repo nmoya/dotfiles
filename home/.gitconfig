@@ -29,3 +29,5 @@
 	editor = /run/current-system/sw/bin/vim
 [commit]
 	template = /home/nmoya/.stCommitMsg
+[push]
+	autoSetupRemote = true

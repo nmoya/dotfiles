@@ -27,7 +27,7 @@
     networking.hostName = "nixos";
     networking.firewall = {
         allowedUDPPorts = [ 31314 ];
-        allowedTCPPorts = [ 31315 20443 5173 ];
+        allowedTCPPorts = [ 31315 20443 5173 9999 ];
     };
     networking.networkmanager.enable = true;
     # Uncomment later for VPN manual configs.
