@@ -148,7 +148,7 @@
             enable = true;
             settings.screencast = {
                 chooser_type = "dmenu";
-                chooser_cmd = "${pkgs.fuzzel}/bin/fuzzel --dmenu --prompt='Share: '";
+                chooser_cmd = "${pkgs.fuzzel}/bin/fuzzel --dmenu --no-exit-on-keyboard-focus-loss --prompt='Share screen: '";
             };
         };
     };
