@@ -36,6 +36,7 @@ window#waybar {
     color: #d1d5db;
 }
 #clock,
+#custom-recording,
 #custom-display,
 #custom-hardware-cpu,
 #custom-hardware-gpu,
@@ -50,6 +51,11 @@ window#waybar {
     background: #111827;
     color: #e5e7eb;
     border-radius: 6px;
+}
+#custom-recording {
+    color: #ff6868;
+    background: #2f1618;
+    font-weight: bold;
 }
 #custom-display {
     color: #93c5fd;

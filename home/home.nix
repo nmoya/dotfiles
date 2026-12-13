@@ -11,6 +11,7 @@ let
     displayMenuInputs = with pkgs; [ fuzzel ];
     displayStatusInputs = [ ];
     micInputs = with pkgs; [ pulseaudio gnugrep ];
+    recordingInputs = with pkgs; [ coreutils libnotify slurp systemd util-linux wf-recorder ];
     audioInputs = with pkgs; [ pulseaudio gnugrep coreutils ];
     hardwareStatsInputs = with pkgs; [ coreutils gawk ];
     powerMenuInputs = with pkgs; [ fuzzel sway systemd ];
@@ -77,6 +78,7 @@ in
         (customScript "display-restore" swayDisplayInputs)
         (customScript "display-status" displayStatusInputs)
         (customScript "mic-toggle" micInputs)
+        (customScript "screen-record" recordingInputs)
         (customScript "audio-status" audioInputs)
         (customScript "hardware-cpu" hardwareStatsInputs)
         (customScript "hardware-gpu" hardwareStatsInputs)
@@ -183,6 +185,8 @@ in
         type = "Application";
         categories = [ "Game" ];
     };
+
+    services.mako.enable = true;
 
     systemd.user.services.waybar = {
         Unit = {

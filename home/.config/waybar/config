@@ -4,7 +4,7 @@
     "height": 34,
     "modules-left": ["sway/workspaces"],
     "modules-center": ["sway/window"],
-    "modules-right": ["custom/display", "custom/hardware-cpu", "custom/hardware-gpu", "custom/hardware-ram", "custom/hardware-storage", "custom/hardware-network", "custom/bluetooth", "custom/audio", "clock", "custom/power"],
+    "modules-right": ["custom/recording", "custom/display", "custom/hardware-cpu", "custom/hardware-gpu", "custom/hardware-ram", "custom/hardware-storage", "custom/hardware-network", "custom/bluetooth", "custom/audio", "clock", "custom/power"],
     "sway/workspaces": {
         "disable-scroll": true,
         "all-outputs": true,
@@ -63,6 +63,11 @@
     },
     "sway/window": {
         "max-length": 80
+    },
+    "custom/recording": {
+        "exec": "systemctl --user is-active --quiet screen-record.service && echo '● REC'",
+        "interval": 1,
+        "tooltip-format": "Super + R to stop recording"
     },
     "custom/display": {
         "exec": "/home/nmoya/.config/waybar/perf-wrap.sh display-status",

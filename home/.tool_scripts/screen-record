@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+unit=screen-record.service
+directory="$HOME/Videos/Recordings"
+
+notify() {
+    notify-send -a "Screen recorder" -t 3000 "$@" || true
+}
+
+if systemctl --user is-active --quiet "$unit"; then
+    systemctl --user stop "$unit"
+    exit 0
+fi
+
+# Only one selector at a time, including while the recorder starts up.
+exec 9>"$XDG_RUNTIME_DIR/screen-record.lock"
+flock -n 9 || exit 0
+geometry=$(slurp) || exit 0
+mkdir -p "$directory"
+file="$directory/recording-$(date +%F_%H-%M-%S).mp4"
+
+# Keep frames coming even on a static desktop so SIGINT can finalize the MP4.
+systemd-run --user --quiet --collect --wait --unit="$unit" \
+    --property=KillSignal=SIGINT --property=PartOf=sway-session.target \
+    "$(command -v wf-recorder)" -g "$geometry" --no-damage -r 60 \
+    -c libx264 -x yuv420p -f "$file" &
+runner=$!
+notify "Recording started" "Super + R to stop"
+if wait "$runner" && [[ -s "$file" ]]; then
+    notify "Recording saved" "$file"
+    exit 0
+fi
+notify "Recording failed" "Check journalctl --user -u $unit"
+exit 1
