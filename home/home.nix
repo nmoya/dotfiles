@@ -98,6 +98,10 @@ in
     xdg.configFile."sway/config".source = ./.config/sway/config;
     xdg.configFile."alacritty/alacritty.toml".source = ./.config/alacritty/alacritty.toml;
     xdg.configFile."fuzzel/fuzzel.ini".source = ./.config/fuzzel/fuzzel.ini;
+    xdg.configFile."opencode" = {
+        source = ./.config/opencode;
+        recursive = true;
+    };
     xdg.configFile."waybar/config".source = ./.config/waybar/config;
     xdg.configFile."waybar/style.css".source = ./.config/waybar/style.css;
     xdg.configFile."waybar/toggle-perf.sh" = {
