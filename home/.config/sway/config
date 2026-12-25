@@ -158,4 +158,5 @@ bindsym $super+bracketleft exec mic-toggle
 # Screenshots
 bindsym $super+Shift+s exec sh -c 'grim -g "$(slurp)" - | wl-copy'
 bindsym $super+Shift+p exec sh -c 'grim - | wl-copy'
+bindsym $super+Shift+d exec sh -c 'sleep 2 && grim - | wl-copy'
 bindsym --no-repeat $super+r exec screen-record
